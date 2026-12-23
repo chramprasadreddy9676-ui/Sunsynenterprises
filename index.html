@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- HTTPS required: anything the page loads is upgraded to https, and visitors
+     who arrive on a plain http:// address are sent to the https:// one. -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>
+if (location.protocol === "http:" && !/^(localhost|\[.*\]|\d+(\.\d+){3})$/.test(location.hostname)) {
+  location.replace(location.href.replace(/^http:/, "https:"));
+}
+</script>
 <title>SunSyn Enterprises | Laboratory supplies, Hyderabad</title>
 <meta name="description" content="SunSyn Enterprises supplies laboratory glassware, plasticware, PMP ware, filtration, bench-top instruments, HPLC and GC consumables, chemicals and solvents from Hyderabad, India.">
 <meta name="theme-color" content="#0a1f44">
